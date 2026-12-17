@@ -1,0 +1,78 @@
+---
+import Container from "@components/Container.astro";
+import PageLayout from "@layouts/PageLayout.astro";
+import Link from "@components/Link.astro";
+import { SITE, CURRENT_INTERESTS } from "@consts";
+---
+
+<PageLayout title="Card" description="코프링조아">
+  <Container>
+    <div class="space-y-12">
+      <div class="animate flex items-center gap-4">
+        <img
+          src="/assets/img/avatar.jpeg"
+          alt="코프링조아"
+          width="80"
+          height="80"
+          class="size-20 rounded-full object-cover ring-1 ring-black/10 dark:ring-white/15 shrink-0"
+        />
+        <div class="space-y-1">
+          <h4 class="font-semibold text-black dark:text-white">
+            안녕하세요, 코프링조아입니다 <span class="text-xl">👋🏻</span>
+          </h4>
+          <p class="text-sm">닉네임: 케이토조아</p>
+        </div>
+      </div>
+
+      <section class="animate flex justify-center">
+        <img
+          src="/assets/img/card-qr.svg"
+          alt="QR: space-enthusiast.github.io/card"
+          width="224"
+          height="224"
+          class="size-56 rounded-lg bg-white p-2 ring-1 ring-black/10 dark:ring-white/15"
+        />
+      </section>
+
+      <section class="animate space-y-3">
+        <h5 class="font-semibold text-black dark:text-white">FOSS for All</h5>
+        <ul class="space-y-1">
+          <li>
+            <Link href="https://tickets.fossforall.org/fossforall/2026-yearend/" external>
+              2026 개발자 커뮤니티 언컨퍼런스 &amp; 송년회
+            </Link>
+          </li>
+          <li>2026.12.19 · 튜링의 사과</li>
+        </ul>
+      </section>
+
+      <section class="animate space-y-3">
+        <h5 class="font-semibold text-black dark:text-white">Profile</h5>
+        <ul class="space-y-1">
+          <li>
+            연락처: <Link href={`mailto:${SITE.EMAIL}`} aria-label="Email">{SITE.EMAIL}</Link>
+          </li>
+        </ul>
+      </section>
+
+      <section class="animate space-y-3">
+        <h5 class="font-semibold text-black dark:text-white">Links</h5>
+        <ul class="space-y-1">
+          <li><Link href="/">Blog</Link></li>
+          <li><Link href="https://github.com/space-enthusiast/" external>GitHub</Link></li>
+          <li><Link href="https://www.linkedin.com/in/kim-jung-931069308/" external>LinkedIn</Link></li>
+          <li><Link href="https://x.com/Tk2z3nhZm7JAMmX" external>Twitter</Link></li>
+          <li><Link href="https://bsky.app/profile/esteban0829.bsky.social" external>Bluesky</Link></li>
+          <li><Link href="https://hackers.pub/@esteban0829" external>Hackerspub</Link></li>
+        </ul>
+      </section>
+
+      <section class="animate space-y-3">
+        <h5 class="font-semibold text-black dark:text-white">Current Interests</h5>
+        <ul class="space-y-1">
+          {CURRENT_INTERESTS.map(i => <li>{i}</li>)}
+        </ul>
+      </section>
+    </div>
+  </Container>
+</PageLayout>

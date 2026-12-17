@@ -41,3 +41,9 @@ export const SOCIALS: Socials = [
     HREF: "https://twitter.com/Tk2z3nhZm7JAMmX",
   },
 ];
+
+export const CURRENT_INTERESTS: string[] = [
+  "Probability & Statistics",
+  "Distributed Systems",
+  "GPU Programming",
+];
