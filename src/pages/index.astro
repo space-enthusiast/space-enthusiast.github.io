@@ -12,7 +12,7 @@ const blog = (await getCollection("blog"))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
 
-const games = ["Pragmata (100%)", "Minecraft", "Overwatch", "League Of Legends"];
+const games = ["PUBG: Battlegrounds", "Pragmata (100%)", "Minecraft", "Overwatch", "League Of Legends"];
 
 const movies = [
   "Project Hail Mary",
