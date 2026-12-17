@@ -2,10 +2,18 @@
 import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
 import Link from "@components/Link.astro";
-import { SITE, CURRENT_INTERESTS } from "@consts";
+import InterestList from "@components/InterestList.astro";
+import { SITE } from "@consts";
 ---
 
 <PageLayout title="Card" description="코프링조아">
+  <Fragment slot="head">
+    <link rel="manifest" href="/card/manifest.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="코프링조아" />
+  </Fragment>
   <Container>
     <div class="space-y-12">
       <div class="animate flex items-center gap-4">
@@ -25,14 +33,24 @@ import { SITE, CURRENT_INTERESTS } from "@consts";
       </div>
 
       <section class="animate flex justify-center">
-        <img
-          src="/assets/img/card-qr.svg"
-          alt="QR: space-enthusiast.github.io/card"
-          width="224"
-          height="224"
-          class="size-56 rounded-lg bg-white p-2 ring-1 ring-black/10 dark:ring-white/15"
-        />
+        <button
+          type="button"
+          id="qr-open"
+          aria-label="QR 크게 보기"
+          class="w-full max-w-80 rounded-xl bg-white p-3 ring-1 ring-black/10 dark:ring-white/15 active:scale-[0.98] transition-transform"
+        >
+          <img src="/assets/img/card-qr.svg" alt="QR: space-enthusiast.github.io/card" width="320" height="320" class="w-full h-auto" />
+        </button>
       </section>
+
+      <div
+        id="qr-full"
+        class="hidden fixed inset-0 z-[1000] items-center justify-center bg-white"
+        role="dialog"
+        aria-label="QR"
+      >
+        <img src="/assets/img/card-qr.svg" alt="QR: space-enthusiast.github.io/card" class="w-[min(92vw,92vh)] h-auto" />
+      </div>
 
       <section class="animate space-y-3">
         <h5 class="font-semibold text-black dark:text-white">FOSS for All</h5>
@@ -69,10 +87,45 @@ import { SITE, CURRENT_INTERESTS } from "@consts";
 
       <section class="animate space-y-3">
         <h5 class="font-semibold text-black dark:text-white">Current Interests</h5>
-        <ul class="space-y-1">
-          {CURRENT_INTERESTS.map(i => <li>{i}</li>)}
-        </ul>
+        <InterestList />
       </section>
     </div>
   </Container>
 </PageLayout>
+
+<script>
+  let wakeLock: { release: () => Promise<void> } | null = null;
+
+  async function openQr() {
+    document.getElementById("qr-full")?.classList.replace("hidden", "flex");
+    try {
+      wakeLock = await (navigator as any).wakeLock?.request("screen");
+    } catch {}
+  }
+
+  function closeQr() {
+    document.getElementById("qr-full")?.classList.replace("flex", "hidden");
+    wakeLock?.release().catch(() => {});
+    wakeLock = null;
+  }
+
+  function init() {
+    const open = document.getElementById("qr-open");
+    const full = document.getElementById("qr-full");
+    if (open && open.dataset.bound !== "1") {
+      open.dataset.bound = "1";
+      open.addEventListener("click", openQr);
+    }
+    if (full && full.parentElement !== document.body) document.body.appendChild(full);
+    if (full && full.dataset.bound !== "1") {
+      full.dataset.bound = "1";
+      full.addEventListener("click", closeQr);
+    }
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/card/sw.js", { scope: "/card/" }).catch(() => {});
+    }
+  }
+
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeQr(); });
+  document.addEventListener("astro:page-load", init);
+</script>

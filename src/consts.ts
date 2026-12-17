@@ -42,8 +42,20 @@ export const SOCIALS: Socials = [
   },
 ];
 
-export const CURRENT_INTERESTS: string[] = [
-  "Probability & Statistics",
-  "Distributed Systems",
-  "GPU Programming",
+export type Interest = {
+  TEXT: string;
+  LINKS?: { NAME: string; HREF: string }[];
+};
+
+export const CURRENT_INTERESTS: Interest[] = [
+  { TEXT: "Probability & Statistics" },
+  { TEXT: "Distributed Systems" },
+  { TEXT: "GPU Programming" },
+  {
+    TEXT: "Problem Solving: esteban0829",
+    LINKS: [
+      { NAME: "Baekjoon", HREF: "https://www.acmicpc.net/user/esteban0829" },
+      { NAME: "solved.ac", HREF: "https://solved.ac/profile/esteban0829" },
+    ],
+  },
 ];

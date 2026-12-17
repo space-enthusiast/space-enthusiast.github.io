@@ -1,0 +1,19 @@
+---
+import Link from "@components/Link.astro";
+import { CURRENT_INTERESTS } from "@consts";
+---
+
+<ul class="space-y-1">
+  {CURRENT_INTERESTS.map(({ TEXT, LINKS }) => (
+    <li>
+      {TEXT}
+      {LINKS && (
+        <span>
+          ({LINKS.map((l, i) => (
+            <>{i > 0 && " · "}<Link href={l.HREF} external>{l.NAME}</Link></>
+          ))})
+        </span>
+      )}
+    </li>
+  ))}
+</ul>
